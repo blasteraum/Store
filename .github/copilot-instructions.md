@@ -8,7 +8,7 @@ Quick commands
 - Build & test (one-liner): `dotnet build XUnity.AutoTranslator.sln -c Release && dotnet test`
 
 Big picture (what matters)
-- Core runtime: `src/XUnity.AutoTranslator.Plugin.Core` implements the plugin host that discovers and loads translator assemblies at runtime.
+- Core runtime: `src/XUnity.AutoTranslator.Plugin.Core` implements the plugin host that discovers and loads translator assemblies at runtime. Supports multiple plugin frameworks (BepInEx, MelonLoader, IPA, UnityInjector, ReiPatcher) and IL2CPP games via net6.0 target.
 - Translators: each translator is a standalone project under `src/Translators/`. They are dynamically loaded and must be self-contained.
 - Shared libs: `src/XUnity.Common` has shared types/utilities used across plugins and translators.
 - Resource tooling: `src/XUnity.ResourceRedirector` redirects and dumps game assets for translation workflows.
